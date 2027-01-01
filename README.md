@@ -1,0 +1,1 @@
+Se omitió la carpeta node_modules en la entrega comprimida para evitar archivos pesados, límites de subida y problemas de rutas largas en Windows. Todas las dependencias quedan registradas en package.json (y package-lock.json); para ejecutar el proyecto basta con abrir una terminal en figuras-perimetro, correr npm install y luego ionic serve
