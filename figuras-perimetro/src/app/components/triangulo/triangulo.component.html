@@ -1,0 +1,74 @@
+<ion-card>
+  <ion-card-header>
+    <ion-card-title>Triángulo</ion-card-title>
+    <ion-card-subtitle>Perímetro</ion-card-subtitle>
+  </ion-card-header>
+
+  <ion-card-content>
+    <p>El perímetro de un triángulo es la suma de las longitudes de sus tres lados (P = a + b + c).</p>
+    <ion-img src="assets/triangulo-perimetro.png" alt="Diagrama de perímetro del triángulo"></ion-img>
+
+    <ion-segment [(ngModel)]="tipo" (ionChange)="onTipoChange()" class="ion-margin-top">
+      <ion-segment-button value="escaleno">
+        <ion-label>Escaleno</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="equilatero">
+        <ion-label>Equilátero</ion-label>
+      </ion-segment-button>
+    </ion-segment>
+
+    <ng-container *ngIf="tipo === 'equilatero'; else escalenoForm">
+      <ion-item class="ion-margin-top">
+        <ion-input
+          label="Lado (cm)"
+          labelPlacement="stacked"
+          type="number"
+          min="0"
+          [(ngModel)]="lado"
+          placeholder="Ej. 10"
+        ></ion-input>
+      </ion-item>
+    </ng-container>
+
+    <ng-template #escalenoForm>
+      <ion-item class="ion-margin-top">
+        <ion-input
+          label="Lado A (cm)"
+          labelPlacement="stacked"
+          type="number"
+          min="0"
+          [(ngModel)]="ladoA"
+          placeholder="Ej. 10"
+        ></ion-input>
+      </ion-item>
+      <ion-item>
+        <ion-input
+          label="Lado B (cm)"
+          labelPlacement="stacked"
+          type="number"
+          min="0"
+          [(ngModel)]="ladoB"
+          placeholder="Ej. 20"
+        ></ion-input>
+      </ion-item>
+      <ion-item>
+        <ion-input
+          label="Lado C (cm)"
+          labelPlacement="stacked"
+          type="number"
+          min="0"
+          [(ngModel)]="ladoC"
+          placeholder="Ej. 15"
+        ></ion-input>
+      </ion-item>
+    </ng-template>
+
+    <ion-button expand="block" class="ion-margin-top" (click)="calcular()">
+      CALCULAR EL PERÍMETRO
+    </ion-button>
+
+    <ion-text color="primary" *ngIf="mostrarResultado && perimetro !== null">
+      <p class="ion-margin-top">{{ nombreFigura }} — El perímetro es {{ perimetro | number:'1.2-2' }} cm</p>
+    </ion-text>
+  </ion-card-content>
+</ion-card>
